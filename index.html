@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndFocus — Tam Ekran Pomodoro & Kanban</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TAM SAYFA POMODORO HERO ALANI -->
+    <section class="pomodoro-hero" id="pomodoro-section">
+        <nav class="top-nav">
+            <div class="brand">
+                <span class="dot"></span>
+                <h1>EndFocus</h1>
+            </div>
+            <div class="nav-actions">
+                <a href="#kanban-section" class="btn btn-ghost">↓ Görev Panosu</a>
+                <button id="btn-fullscreen" class="btn btn-ghost" title="Tam Ekran Modu">⛶ Tam Ekran</button>
+            </div>
+        </nav>
+
+        <div class="focus-center">
+            <div class="mode-pills">
+                <button id="pill-focus" class="pill active">Odaklanma</button>
+                <button id="pill-break" class="pill">Mola</button>
+            </div>
+
+            <div id="timer-display" class="giant-timer">25:00</div>
+
+            <!-- SÜRE AYARLAMA KONTROLLERİ -->
+            <div class="duration-settings">
+                <div class="setting-box">
+                    <label for="input-focus-min">Odak (dk)</label>
+                    <input type="number" id="input-focus-min" min="1" max="180" value="25">
+                </div>
+                <div class="setting-box">
+                    <label for="input-break-min">Mola (dk)</label>
+                    <input type="number" id="input-break-min" min="1" max="60" value="5">
+                </div>
+                <button id="btn-apply-time" class="btn btn-secondary">Süreyi Uygula</button>
+            </div>
+
+            <div class="main-controls">
+                <button id="btn-start" class="btn btn-accent btn-lg">Başlat</button>
+                <button id="btn-pause" class="btn btn-secondary btn-lg">Duraklat</button>
+                <button id="btn-reset" class="btn btn-ghost btn-lg">Sıfırla</button>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span>Görevler için aşağı kaydır</span>
+        </div>
+    </section>
+
+    <!-- KANBAN GÖREV PANOSU -->
+    <main class="container" id="kanban-section">
+        <div class="section-header">
+            <h2>Görev Yönetimi (Kanban)</h2>
+        </div>
+
+        <section class="task-creator">
+            <form id="task-form">
+                <input type="text" id="task-title" placeholder="Yeni görev başlığı ekle..." required autocomplete="off">
+                <select id="task-priority">
+                    <option value="low">Düşük Öncelik</option>
+                    <option value="medium" selected>Orta Öncelik</option>
+                    <option value="high">Yüksek Öncelik</option>
+                </select>
+                <button type="submit" class="btn btn-accent">+ Görev Ekle</button>
+            </form>
+        </section>
+
+        <section class="kanban-board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h3>Yapılacaklar</h3>
+                    <span class="count" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="todo"></div>
+            </div>
+
+            <div class="column" data-status="in-progress">
+                <div class="column-header">
+                    <h3>Devam Edenler</h3>
+                    <span class="count" id="count-in-progress">0</span>
+                </div>
+                <div class="task-list" id="in-progress"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h3>Tamamlananlar</h3>
+                    <span class="count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="done"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

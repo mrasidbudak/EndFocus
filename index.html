@@ -1,102 +1,327 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark" class="preload">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EndFocus — Tam Ekran Pomodoro & Kanban</title>
+    <meta name="description" content="EndFocus — Pomodoro zamanlayıcı ve Kanban görev panosu">
+    <meta name="theme-color" content="#111111">
+    <title>EndFocus — Pomodoro & Kanban</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23f3572e' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f3572e'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Temayı ilk boyamadan önce uygula (yanıp sönmeyi önler)
+        try {
+            var s = JSON.parse(localStorage.getItem("endfocus_settings_v2") || "null");
+            var theme = s && s.theme ? s.theme : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+            document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+    </script>
 </head>
 <body>
+    <!-- SVG İKON SETİ -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5.5v13a1 1 0 0 0 1.6.8l8.4-6.5a1 1 0 0 0 0-1.6L6.6 4.7A1 1 0 0 0 5 5.5z" fill="currentColor"/><rect x="17" y="5" width="2.5" height="14" rx="1" fill="currentColor"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="4" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </svg>
+
     <!-- TAM SAYFA POMODORO HERO ALANI -->
-    <section class="pomodoro-hero" id="pomodoro-section">
+    <section class="pomodoro-hero" id="pomodoro-section" data-mode="focus">
         <nav class="top-nav">
             <div class="brand">
-                <span class="dot"></span>
+                <span class="brand-mark"></span>
                 <h1>EndFocus</h1>
             </div>
             <div class="nav-actions">
-                <a href="#kanban-section" class="btn btn-ghost">↓ Görev Panosu</a>
-                <button id="btn-fullscreen" class="btn btn-ghost" title="Tam Ekran Modu">⛶ Tam Ekran</button>
+                <a href="#kanban-section" class="icon-btn icon-btn-text" title="Görev Panosu">
+                    <svg><use href="#i-board"/></svg><span>Görevler</span>
+                </a>
+                <button id="btn-theme" class="icon-btn" title="Temayı değiştir (T)" aria-label="Temayı değiştir">
+                    <svg><use href="#i-sun"/></svg>
+                </button>
+                <button id="btn-shortcuts" class="icon-btn" title="Klavye kısayolları (?)" aria-label="Klavye kısayolları">
+                    <svg><use href="#i-keyboard"/></svg>
+                </button>
+                <button id="btn-settings" class="icon-btn" title="Ayarlar" aria-label="Ayarlar">
+                    <svg><use href="#i-gear"/></svg>
+                </button>
+                <button id="btn-fullscreen" class="icon-btn" title="Tam ekran (F)" aria-label="Tam ekran">
+                    <svg><use href="#i-expand"/></svg>
+                </button>
             </div>
         </nav>
 
         <div class="focus-center">
-            <div class="mode-pills">
-                <button id="pill-focus" class="pill active">Odaklanma</button>
-                <button id="pill-break" class="pill">Mola</button>
+            <div class="mode-pills" role="tablist" aria-label="Zamanlayıcı modu">
+                <button class="pill active" data-mode="focus" role="tab">Odaklanma</button>
+                <button class="pill" data-mode="short" role="tab">Kısa Mola</button>
+                <button class="pill" data-mode="long" role="tab">Uzun Mola</button>
             </div>
 
-            <div id="timer-display" class="giant-timer">25:00</div>
+            <div class="timer-ring">
+                <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="ring-track" cx="100" cy="100" r="92"/>
+                    <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="92"/>
+                </svg>
+                <div class="ring-content">
+                    <div id="timer-display" class="giant-timer" aria-live="off">25:00</div>
+                    <div id="timer-label" class="timer-label">Odaklanma zamanı</div>
+                    <div id="session-dots" class="session-dots" title="Uzun molaya kalan oturumlar"></div>
+                </div>
+            </div>
 
-            <!-- SÜRE AYARLAMA KONTROLLERİ -->
-            <div class="duration-settings">
-                <div class="setting-box">
-                    <label for="input-focus-min">Odak (dk)</label>
-                    <input type="number" id="input-focus-min" min="1" max="180" value="25">
-                </div>
-                <div class="setting-box">
-                    <label for="input-break-min">Mola (dk)</label>
-                    <input type="number" id="input-break-min" min="1" max="60" value="5">
-                </div>
-                <button id="btn-apply-time" class="btn btn-secondary">Süreyi Uygula</button>
+            <div class="current-task" id="current-task">
+                <svg class="ct-icon"><use href="#i-target"/></svg>
+                <span id="current-task-text" class="ct-text">Odaklanmak için panodan bir görev seç</span>
+                <button id="btn-clear-task" class="ct-clear" title="Seçimi kaldır" aria-label="Görev seçimini kaldır" hidden>
+                    <svg><use href="#i-close"/></svg>
+                </button>
             </div>
 
             <div class="main-controls">
-                <button id="btn-start" class="btn btn-accent btn-lg">Başlat</button>
-                <button id="btn-pause" class="btn btn-secondary btn-lg">Duraklat</button>
-                <button id="btn-reset" class="btn btn-ghost btn-lg">Sıfırla</button>
+                <button id="btn-reset" class="round-btn" title="Sıfırla (R)" aria-label="Sıfırla">
+                    <svg><use href="#i-reset"/></svg>
+                </button>
+                <button id="btn-toggle" class="play-btn" title="Başlat / Duraklat (Boşluk)" aria-label="Başlat">
+                    <svg><use href="#i-play"/></svg>
+                    <span id="btn-toggle-text">Başlat</span>
+                </button>
+                <button id="btn-skip" class="round-btn" title="Sonraki oturuma geç (S)" aria-label="Sonraki oturuma geç">
+                    <svg><use href="#i-skip"/></svg>
+                </button>
             </div>
         </div>
 
-        <div class="scroll-hint">
-            <span>Görevler için aşağı kaydır</span>
-        </div>
+        <a href="#kanban-section" class="scroll-hint">
+            <span>Görevler ve istatistikler</span>
+            <svg><use href="#i-down"/></svg>
+        </a>
     </section>
 
-    <!-- KANBAN GÖREV PANOSU -->
     <main class="container" id="kanban-section">
-        <div class="section-header">
-            <h2>Görev Yönetimi (Kanban)</h2>
-        </div>
-
-        <section class="task-creator">
-            <form id="task-form">
-                <input type="text" id="task-title" placeholder="Yeni görev başlığı ekle..." required autocomplete="off">
-                <select id="task-priority">
-                    <option value="low">Düşük Öncelik</option>
-                    <option value="medium" selected>Orta Öncelik</option>
-                    <option value="high">Yüksek Öncelik</option>
-                </select>
-                <button type="submit" class="btn btn-accent">+ Görev Ekle</button>
-            </form>
+        <!-- İSTATİSTİKLER -->
+        <section class="stats" aria-labelledby="stats-title">
+            <div class="section-header">
+                <h2 id="stats-title">Bugün</h2>
+                <span class="section-sub" id="stats-date"></span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-tile">
+                    <span class="stat-label">Odak süresi</span>
+                    <span class="stat-value" id="stat-focus">0 dk</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-label">Tamamlanan pomodoro</span>
+                    <span class="stat-value" id="stat-pomos">0</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-label">Bitirilen görev</span>
+                    <span class="stat-value" id="stat-done">0</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-label">Seri</span>
+                    <span class="stat-value" id="stat-streak">0 gün</span>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-head">
+                        <span class="stat-label">Son 7 günün odak süresi (dk)</span>
+                        <span class="chart-total" id="chart-total"></span>
+                    </div>
+                    <div class="week-chart" id="week-chart" role="img"></div>
+                    <table class="sr-only" id="week-table"></table>
+                    <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+                </div>
+            </div>
         </section>
 
-        <section class="kanban-board">
-            <div class="column" data-status="todo">
-                <div class="column-header">
-                    <h3>Yapılacaklar</h3>
-                    <span class="count" id="count-todo">0</span>
+        <!-- KANBAN -->
+        <section aria-labelledby="board-title">
+            <div class="section-header">
+                <h2 id="board-title">Görev Panosu</h2>
+                <div class="board-menu">
+                    <button id="btn-menu" class="icon-btn" aria-haspopup="true" aria-expanded="false" title="Diğer işlemler" aria-label="Diğer işlemler">
+                        <svg><use href="#i-dots"/></svg>
+                    </button>
+                    <div class="dropdown" id="board-dropdown" hidden>
+                        <button data-action="export">Verileri dışa aktar (JSON)</button>
+                        <button data-action="import">Verileri içe aktar…</button>
+                        <hr>
+                        <button data-action="clear-done">Tamamlananları temizle</button>
+                        <button data-action="reset-stats" class="danger">İstatistikleri sıfırla</button>
+                    </div>
+                    <input type="file" id="import-file" accept="application/json,.json" hidden>
                 </div>
-                <div class="task-list" id="todo"></div>
             </div>
 
-            <div class="column" data-status="in-progress">
-                <div class="column-header">
-                    <h3>Devam Edenler</h3>
-                    <span class="count" id="count-in-progress">0</span>
+            <form id="task-form" class="task-creator">
+                <input type="text" id="task-title" placeholder="Yeni görev ekle…  (N)" required autocomplete="off" maxlength="200">
+                <div class="priority-picker" role="radiogroup" aria-label="Öncelik">
+                    <label><input type="radio" name="priority" value="low"><span class="pp pp-low">Düşük</span></label>
+                    <label><input type="radio" name="priority" value="medium" checked><span class="pp pp-medium">Orta</span></label>
+                    <label><input type="radio" name="priority" value="high"><span class="pp pp-high">Yüksek</span></label>
                 </div>
-                <div class="task-list" id="in-progress"></div>
+                <button type="submit" class="btn btn-accent">Ekle</button>
+            </form>
+
+            <div class="board-toolbar">
+                <label class="search-box">
+                    <svg><use href="#i-search"/></svg>
+                    <input type="search" id="task-search" placeholder="Görevlerde ara…" autocomplete="off">
+                </label>
+                <div class="filter-chips" id="filter-chips">
+                    <button class="chip active" data-filter="all">Tümü</button>
+                    <button class="chip" data-filter="high">Yüksek</button>
+                    <button class="chip" data-filter="medium">Orta</button>
+                    <button class="chip" data-filter="low">Düşük</button>
+                </div>
             </div>
 
-            <div class="column" data-status="done">
-                <div class="column-header">
-                    <h3>Tamamlananlar</h3>
-                    <span class="count" id="count-done">0</span>
+            <div class="kanban-board">
+                <div class="column" data-status="todo">
+                    <div class="column-header">
+                        <span class="col-dot col-todo"></span>
+                        <h3>Yapılacaklar</h3>
+                        <span class="count" id="count-todo">0</span>
+                    </div>
+                    <div class="task-list" id="todo" data-empty="Henüz görev yok"></div>
                 </div>
-                <div class="task-list" id="done"></div>
+
+                <div class="column" data-status="in-progress">
+                    <div class="column-header">
+                        <span class="col-dot col-progress"></span>
+                        <h3>Devam Edenler</h3>
+                        <span class="count" id="count-in-progress">0</span>
+                    </div>
+                    <div class="task-list" id="in-progress" data-empty="Bir görevi buraya sürükle"></div>
+                </div>
+
+                <div class="column" data-status="done">
+                    <div class="column-header">
+                        <span class="col-dot col-done"></span>
+                        <h3>Tamamlananlar</h3>
+                        <span class="count" id="count-done">0</span>
+                    </div>
+                    <div class="task-list" id="done" data-empty="Bitirdiklerin burada görünecek"></div>
+                </div>
             </div>
         </section>
     </main>
+
+    <footer class="footer">
+        <span>EndFocus · Verilerin yalnızca bu tarayıcıda saklanır.</span>
+        <button class="link-btn" id="footer-shortcuts">Klavye kısayolları</button>
+    </footer>
+
+    <!-- AYARLAR -->
+    <dialog id="settings-dialog" class="dialog">
+        <form method="dialog" id="settings-form">
+            <header class="dialog-head">
+                <h3>Ayarlar</h3>
+                <button type="button" class="icon-btn" data-close aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+            </header>
+
+            <div class="dialog-body">
+                <h4 class="group-title">Süreler (dakika)</h4>
+                <div class="duration-grid">
+                    <label class="field">
+                        <span>Odak</span>
+                        <input type="number" id="set-focus" min="1" max="180" required>
+                    </label>
+                    <label class="field">
+                        <span>Kısa mola</span>
+                        <input type="number" id="set-short" min="1" max="60" required>
+                    </label>
+                    <label class="field">
+                        <span>Uzun mola</span>
+                        <input type="number" id="set-long" min="1" max="90" required>
+                    </label>
+                    <label class="field">
+                        <span>Uzun mola aralığı</span>
+                        <input type="number" id="set-interval" min="2" max="12" required>
+                    </label>
+                </div>
+                <div class="presets">
+                    <span>Hazır:</span>
+                    <button type="button" class="chip" data-preset="25,5,15">25 / 5</button>
+                    <button type="button" class="chip" data-preset="50,10,30">50 / 10</button>
+                    <button type="button" class="chip" data-preset="90,15,30">90 / 15</button>
+                </div>
+
+                <h4 class="group-title">Davranış</h4>
+                <label class="switch-row">
+                    <span>Molaları otomatik başlat</span>
+                    <input type="checkbox" id="set-auto-break" class="switch">
+                </label>
+                <label class="switch-row">
+                    <span>Odak oturumlarını otomatik başlat</span>
+                    <input type="checkbox" id="set-auto-focus" class="switch">
+                </label>
+                <label class="switch-row">
+                    <span>Oturum bitince ses çal</span>
+                    <input type="checkbox" id="set-sound" class="switch">
+                </label>
+                <label class="switch-row">
+                    <span>Masaüstü bildirimleri</span>
+                    <input type="checkbox" id="set-notify" class="switch">
+                </label>
+                <label class="switch-row">
+                    <span>Odak görevini otomatik “Devam Edenler”e taşı</span>
+                    <input type="checkbox" id="set-auto-move" class="switch">
+                </label>
+                <label class="field field-inline">
+                    <span>Günlük hedef (pomodoro)</span>
+                    <input type="number" id="set-goal" min="1" max="30" required>
+                </label>
+            </div>
+
+            <footer class="dialog-foot">
+                <button type="button" class="btn btn-ghost" data-close>Vazgeç</button>
+                <button type="submit" class="btn btn-accent" value="save">Kaydet</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- KISAYOLLAR -->
+    <dialog id="shortcuts-dialog" class="dialog dialog-sm">
+        <header class="dialog-head">
+            <h3>Klavye kısayolları</h3>
+            <button type="button" class="icon-btn" data-close aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="dialog-body">
+            <ul class="shortcut-list">
+                <li><kbd>Boşluk</kbd><span>Başlat / Duraklat</span></li>
+                <li><kbd>R</kbd><span>Zamanlayıcıyı sıfırla</span></li>
+                <li><kbd>S</kbd><span>Sonraki oturuma geç</span></li>
+                <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Odak / Kısa mola / Uzun mola</span></li>
+                <li><kbd>F</kbd><span>Tam ekran</span></li>
+                <li><kbd>T</kbd><span>Açık / koyu tema</span></li>
+                <li><kbd>N</kbd><span>Yeni görev ekle</span></li>
+                <li><kbd>/</kbd><span>Görevlerde ara</span></li>
+                <li><kbd>?</kbd><span>Bu pencere</span></li>
+            </ul>
+            <p class="hint">Görev başlığına çift tıklayarak düzenleyebilirsin.</p>
+        </div>
+    </dialog>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
     <script src="app.js"></script>
 </body>

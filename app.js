@@ -967,6 +967,10 @@ const btnMenu = $("#btn-menu");
 const dropdown = $("#board-dropdown");
 const importFile = $("#import-file");
 
+function exportData() {
+    return { app: "EndFocus", version: 2, exportedAt: new Date().toISOString(), tasks, settings, stats };
+}
+
 function closeMenu() {
     dropdown.hidden = true;
     btnMenu.setAttribute("aria-expanded", "false");
@@ -987,8 +991,7 @@ dropdown.addEventListener("click", (e) => {
     closeMenu();
 
     if (action === "export") {
-        const data = { app: "EndFocus", version: 2, exportedAt: new Date().toISOString(), tasks, settings, stats };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = `endfocus-${dateKey()}.json`;
@@ -1013,12 +1016,25 @@ dropdown.addEventListener("click", (e) => {
         });
     }
 
+    if (action === "copy") {
+        const json = JSON.stringify(exportData(), null, 2);
+        navigator.clipboard?.writeText(json)
+            .then(() => toast("Veriler panoya kopyalandı."))
+            .catch(() => toast("Panoya kopyalanamadı."));
+    }
+
     if (action === "reset-stats") {
-        if (!confirm("Tüm odak istatistikleri silinecek. Emin misin?")) return;
-        stats = {};
-        saveStats();
-        renderStats();
-        toast("İstatistikler sıfırlandı.");
+        // confirm() bazı ortamlarda engellendiği için onay sayfa içinde alınır
+        toast("Tüm odak istatistikleri silinsin mi?", {
+            action: "Evet, sıfırla",
+            duration: 7000,
+            onAction: () => {
+                stats = {};
+                saveStats();
+                renderStats();
+                toast("İstatistikler sıfırlandı.");
+            }
+        });
     }
 });
 

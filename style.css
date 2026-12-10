@@ -1,3 +1,12 @@
+/*!
+ * EndFocus — Pomodoro & Kanban odak panosu
+ * Copyright (C) 2026 EnderSoft — https://endersoft.com.tr
+ * Licensed under the GNU Affero General Public License v3.0 or later.
+ * See LICENSE or <https://www.gnu.org/licenses/agpl-3.0.html>.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 /* =========================================================
    EndFocus — Tema değişkenleri
    ========================================================= */
@@ -1275,6 +1284,38 @@ svg {
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
     font-size: 0.8rem;
+}
+
+.footer a {
+    color: var(--text-secondary);
+    text-underline-offset: 3px;
+}
+
+.footer a:hover {
+    color: var(--text-primary);
+}
+
+.footer-brand,
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    gap: 0.4rem;
+}
+
+.footer-note {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .footer-sep {
+        display: none;
+    }
 }
 
 /* =========================================================

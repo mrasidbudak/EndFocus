@@ -1,10 +1,20 @@
 <!DOCTYPE html>
+<!--
+    EndFocus — Pomodoro & Kanban odak panosu
+    Copyright (C) 2026 EnderSoft — https://endersoft.com.tr
+    Licensed under the GNU Affero General Public License v3.0 or later.
+    Kaynak kodu: https://github.com/mrasidbudak/EndFocus
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-->
 <html lang="tr" data-theme="dark" class="preload">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="EndFocus — Pomodoro zamanlayıcı ve Kanban görev panosu">
     <meta name="theme-color" content="#111111">
+    <meta name="author" content="EnderSoft">
+    <meta name="copyright" content="© 2026 EnderSoft">
+    <link rel="license" href="https://github.com/mrasidbudak/EndFocus/blob/main/LICENSE">
     <title>EndFocus — Pomodoro & Kanban</title>
     <meta name="claude:search" content="A Pomodoro focus timer with a Kanban task board. Start focus, short break and long break sessions on a large ring timer, pick a task to focus on, and drag task cards between To do, In progress and Done columns. Shows today's focus stats and a 7-day bar chart, with light and dark themes. Also known as a productivity timer or focus board.">
 
@@ -227,8 +237,16 @@
     </main>
 
     <footer class="footer">
-        <span>EndFocus · Verilerin yalnızca bu tarayıcıda saklanır.</span>
-        <button class="link-btn" id="footer-shortcuts">Klavye kısayolları</button>
+        <div class="footer-brand">
+            <span>© 2026 <a href="https://endersoft.com.tr" target="_blank" rel="noopener">EnderSoft</a></span>
+            <span class="footer-sep">·</span>
+            <span>EndFocus, <a href="https://github.com/mrasidbudak/EndFocus/blob/main/LICENSE" target="_blank" rel="noopener license">AGPL-3.0</a> lisanslı açık kaynak bir projedir.</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/mrasidbudak/EndFocus" target="_blank" rel="noopener">Kaynak kodu</a>
+            <button class="link-btn" id="footer-shortcuts">Klavye kısayolları</button>
+        </div>
+        <p class="footer-note">Verilerin yalnızca bu tarayıcıda saklanır. “EndFocus” ve “EnderSoft” adları ile logoları açık kaynak lisansının kapsamında değildir.</p>
     </footer>
 
     <!-- AYARLAR -->

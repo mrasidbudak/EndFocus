@@ -1,5 +1,7 @@
 # EndFocus — Vanilla JS Kanban & Pomodoro Odak Panosu
 
+[![Lisans: AGPL v3](https://img.shields.io/badge/Lisans-AGPL%20v3-blue.svg)](LICENSE)
+
 **EndFocus**, herhangi bir harici kütüphane veya framework kullanılmadan saf **HTML5, CSS3 ve Vanilla JavaScript (ES6+)** ile geliştirilmiş, sürükle-bırak destekli bir görev yönetim (Kanban) ve Pomodoro zamanlayıcı uygulamasıdır.
 
 ## Özellikler
@@ -48,3 +50,21 @@
 
 ## Çalıştırma
 `index.html` dosyasını herhangi bir modern web tarayıcısında açman yeterli.
+
+## Lisans
+
+Copyright (C) 2026 [EnderSoft](https://endersoft.com.tr)
+
+EndFocus, [GNU Affero General Public License v3.0](LICENSE) (veya daha sonraki bir sürümü) ile lisanslanmış özgür bir yazılımdır. Özetle:
+
+* Kodu kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsin.
+* Dağıttığın her kopyada telif bildirimini ve lisans metnini korumak zorundasın.
+* Değiştirilmiş bir sürümü dağıtırsan **ya da web sitesi olarak yayınlarsan**, kaynak kodunu da aynı lisansla kullanıcılarına açmak zorundasın.
+* Yazılım hiçbir garanti olmaksızın sunulur.
+
+Bağlayıcı olan, [LICENSE](LICENSE) dosyasındaki tam metindir.
+
+### Marka
+
+“EndFocus” ve “EnderSoft” adları ile logoları EnderSoft'a aittir ve AGPL lisansının kapsamında **değildir** (AGPL-3.0, Madde 7e). Projeyi fork'layıp yayınlayabilirsin, ancak bu adları ve logoları kullanarak ürünün EnderSoft tarafından yapıldığı ya da desteklendiği izlenimini veremezsin. Kendi sürümünde farklı bir ad kullan.
+

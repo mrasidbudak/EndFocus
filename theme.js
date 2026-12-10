@@ -1,3 +1,9 @@
+/*!
+ * EndFocus — Copyright (C) 2026 EnderSoft — https://endersoft.com.tr
+ * Licensed under the GNU Affero General Public License v3.0 or later.
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 // Temayı ilk boyamadan önce uygula (yanıp sönmeyi önler).
 // <head> içinde senkron yüklenir; CSP satır içi script'e izin vermediği için ayrı dosyada.
 try {

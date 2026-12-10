@@ -1,3 +1,23 @@
+/*!
+ * EndFocus — Pomodoro & Kanban odak panosu
+ * Copyright (C) 2026 EnderSoft — https://endersoft.com.tr
+ * Kaynak kodu: https://github.com/mrasidbudak/EndFocus
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
 "use strict";
 
 /* =========================================================
@@ -1114,6 +1134,14 @@ if (timer.running && timer.endTime <= Date.now()) {
 }
 
 renderAll();
+
+// Geliştirici konsolunda imza
+console.log(
+    "%cEndFocus%c by EnderSoft · AGPL-3.0 · https://github.com/mrasidbudak/EndFocus",
+    "color:#f3572e;font-weight:800;font-size:14px",
+    "color:inherit;font-size:12px"
+);
+
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("preload")));
 
 // Gece yarısı geçtiğinde "Bugün" istatistiklerini yenile

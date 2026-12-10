@@ -54,6 +54,13 @@ function rateLimited(ip) {
 
 const oneLine = (s) => String(s).replace(/[\r\n]+/g, " ").trim();
 
+// Ortam değişkenine yanlışlıkla eklenen boşluk ve sarmalayan tırnakları temizle
+// (ör. "EndFocus <geribildirim@...>" ya da sonda satır sonu)
+function env(name) {
+    const v = (process.env[name] || "").trim();
+    return v.replace(/^(['"])(.*)\1$/, "$2").trim();
+}
+
 module.exports = async function handler(req, res) {
     if (req.method !== "POST") {
         res.setHeader("Allow", "POST");
@@ -87,8 +94,8 @@ module.exports = async function handler(req, res) {
         return json(res, 429, { ok: false, error: "rate_limited" });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.FEEDBACK_TO;
+    const apiKey = env("RESEND_API_KEY");
+    const to = env("FEEDBACK_TO");
     if (!apiKey || !to) {
         console.error("feedback: RESEND_API_KEY veya FEEDBACK_TO tanımlı değil");
         return json(res, 503, { ok: false, error: "not_configured" });
@@ -96,7 +103,7 @@ module.exports = async function handler(req, res) {
 
     const preview = oneLine(message).slice(0, 60);
     const payload = {
-        from: process.env.FEEDBACK_FROM || "EndFocus <onboarding@resend.dev>",
+        from: env("FEEDBACK_FROM") || "EndFocus <onboarding@resend.dev>",
         to: [to],
         subject: `[EndFocus] ${TYPES[type]}: ${preview}${message.length > 60 ? "…" : ""}`,
         text: [
@@ -119,12 +126,16 @@ module.exports = async function handler(req, res) {
             body: JSON.stringify(payload)
         });
         if (!r.ok) {
-            console.error("feedback: Resend hatası", r.status, await r.text());
-            return json(res, 502, { ok: false, error: "send_failed" });
+            const raw = await r.text();
+            let reason = "unknown";
+            try { reason = JSON.parse(raw).name || reason; } catch { /* JSON değil */ }
+            // Tam mesaj yalnızca Vercel loglarına (adres içerebilir); istemciye sadece hata türü
+            console.error("feedback: Resend hatası", r.status, raw, "| from:", payload.from);
+            return json(res, 502, { ok: false, error: "send_failed", reason, status: r.status });
         }
         return json(res, 200, { ok: true });
     } catch (err) {
         console.error("feedback: istek başarısız", err);
-        return json(res, 502, { ok: false, error: "send_failed" });
+        return json(res, 502, { ok: false, error: "send_failed", reason: "network_error" });
     }
 };

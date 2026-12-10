@@ -2,6 +2,8 @@
 
 [![Lisans: AGPL v3](https://img.shields.io/badge/Lisans-AGPL%20v3-blue.svg)](LICENSE)
 
+**Canlı:** [focus.endersoft.com.tr](https://focus.endersoft.com.tr)
+
 **EndFocus**, herhangi bir harici kütüphane veya framework kullanılmadan saf **HTML5, CSS3 ve Vanilla JavaScript (ES6+)** ile geliştirilmiş, sürükle-bırak destekli bir görev yönetim (Kanban) ve Pomodoro zamanlayıcı uygulamasıdır.
 
 ## Özellikler
@@ -50,6 +52,8 @@
 
 ## Çalıştırma
 `index.html` dosyasını herhangi bir modern web tarayıcısında açman yeterli.
+
+Canlı sürüm Vercel'de statik site olarak yayınlanır (derleme adımı yok). Güvenlik başlıkları [vercel.json](vercel.json) dosyasında tanımlıdır.
 
 ## Lisans
 

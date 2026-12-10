@@ -10,24 +10,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="EndFocus — Pomodoro zamanlayıcı ve Kanban görev panosu">
-    <meta name="theme-color" content="#111111">
+    <title>EndFocus — Pomodoro Zamanlayıcı ve Kanban Görev Panosu</title>
+    <meta name="claude:search" content="A Pomodoro focus timer with a Kanban task board. Start focus, short break and long break sessions on a large ring timer, pick a task to focus on, and drag task cards between To do, In progress and Done columns. Shows today's focus stats and a 7-day bar chart, with light and dark themes. Also known as a productivity timer or focus board.">
+    <meta name="description" content="Ücretsiz ve açık kaynak Pomodoro zamanlayıcı ve Kanban görev panosu. Kayıt olmadan odaklan, molalarını yönet, görevlerini ve ilerlemeni takip et.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://focus.endersoft.com.tr/">
     <meta name="author" content="EnderSoft">
     <meta name="copyright" content="© 2026 EnderSoft">
     <link rel="license" href="https://github.com/mrasidbudak/EndFocus/blob/main/LICENSE">
-    <title>EndFocus — Pomodoro & Kanban</title>
-    <meta name="claude:search" content="A Pomodoro focus timer with a Kanban task board. Start focus, short break and long break sessions on a large ring timer, pick a task to focus on, and drag task cards between To do, In progress and Done columns. Shows today's focus stats and a 7-day bar chart, with light and dark themes. Also known as a productivity timer or focus board.">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23f3572e' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f3572e'/%3E%3C/svg%3E">
+    <!-- İkonlar & PWA -->
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+
+    <!-- Sosyal medya paylaşımı -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
-    <meta property="og:title" content="EndFocus — Pomodoro & Kanban">
-    <meta property="og:description" content="Pomodoro zamanlayıcı ve Kanban görev panosu bir arada. Odaklan, molanı ver, görevlerini takip et.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:site_name" content="EndFocus">
+    <meta property="og:url" content="https://focus.endersoft.com.tr/">
+    <meta property="og:title" content="EndFocus — Pomodoro Zamanlayıcı ve Kanban Görev Panosu">
+    <meta property="og:description" content="Odaklan, molanı ver, görevlerini takip et. Ücretsiz, kayıtsız ve açık kaynak.">
+    <meta property="og:image" content="https://focus.endersoft.com.tr/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="EndFocus: Pomodoro zamanlayıcı ve Kanban görev panosu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EndFocus — Pomodoro Zamanlayıcı ve Kanban Görev Panosu">
+    <meta name="twitter:description" content="Odaklan, molanı ver, görevlerini takip et. Ücretsiz, kayıtsız ve açık kaynak.">
+    <meta name="twitter:image" content="https://focus.endersoft.com.tr/assets/og-image.png">
+
+    <!-- Yapılandırılmış veri (çalıştırılmaz; CSP'yi etkilemez) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EndFocus",
+        "url": "https://focus.endersoft.com.tr/",
+        "description": "Pomodoro zamanlayıcı ve Kanban görev panosunu birleştiren ücretsiz, açık kaynak odaklanma aracı.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web tarayıcısı",
+        "browserRequirements": "JavaScript gerektirir",
+        "inLanguage": "tr",
+        "isAccessibleForFree": true,
+        "image": "https://focus.endersoft.com.tr/assets/og-image.png",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "author": { "@type": "Organization", "name": "EnderSoft", "url": "https://endersoft.com.tr" },
+        "publisher": { "@type": "Organization", "name": "EnderSoft", "url": "https://endersoft.com.tr" }
+    }
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
 </head>
 <body>
+    <noscript>
+        <p class="noscript">EndFocus'un çalışması için JavaScript'in açık olması gerekir.</p>
+    </noscript>
+
     <!-- SVG İKON SETİ -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
         <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
@@ -232,6 +276,38 @@
                     </div>
                     <div class="task-list" id="done" data-empty="Bitirdiklerin burada görünecek"></div>
                 </div>
+            </div>
+        </section>
+
+        <!-- TANITIM -->
+        <section class="about" aria-labelledby="about-title">
+            <div class="about-intro">
+                <h2 id="about-title">EndFocus nedir?</h2>
+                <p>EndFocus, Pomodoro tekniğini bir Kanban görev panosuyla birleştiren ücretsiz ve açık kaynak bir odaklanma aracıdır. Kayıt ya da kurulum gerektirmez, doğrudan tarayıcında çalışır. Görevlerin ve istatistiklerin yalnızca senin cihazında saklanır.</p>
+            </div>
+            <div class="about-grid">
+                <article class="about-card">
+                    <h3>Pomodoro tekniği nedir?</h3>
+                    <p>Pomodoro tekniği, işi kısa ve kesintisiz odak oturumlarına bölen bir zaman yönetimi yöntemidir. Klasik düzende 25 dakika odaklanır, 5 dakika mola verirsin. Dört oturumdan sonra 15–30 dakikalık uzun bir mola gelir. Yöntem 1980'lerin sonunda Francesco Cirillo tarafından geliştirildi.</p>
+                </article>
+                <article class="about-card">
+                    <h3>Nasıl kullanılır?</h3>
+                    <ol>
+                        <li>Panoya bir görev ekle ve hedef simgesiyle odağa al.</li>
+                        <li>Başlat'a bas. Süre bitince mola otomatik olarak sıraya girer.</li>
+                        <li>Dört odak oturumundan sonra uzun molanı ver.</li>
+                        <li>Biten görevi “Tamamlananlar”a taşı, ilerlemeni istatistiklerden izle.</li>
+                    </ol>
+                </article>
+                <article class="about-card">
+                    <h3>Neler sunar?</h3>
+                    <ul>
+                        <li>Ayarlanabilir odak, kısa mola ve uzun mola süreleri</li>
+                        <li>Sürükle-bırak destekli Kanban panosu</li>
+                        <li>Günlük hedef, seri ve son 7 günün odak grafiği</li>
+                        <li>Açık ve koyu tema, klavye kısayolları, tam ekran modu</li>
+                    </ul>
+                </article>
             </div>
         </section>
     </main>

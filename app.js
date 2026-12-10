@@ -120,11 +120,13 @@ function loadSettings() {
     return { ...DEFAULT_SETTINGS, theme: prefersLight ? "light" : "dark" };
 }
 
+// İlk ziyarette (tarayıcıda kayıt yoksa) gösterilen tanıtım görevleri.
+// Kullanıcı bunları silebilir; bir kez değişiklik yapıldığında kendi listesi saklanır.
 const SAMPLE_TASKS = [
-    { id: "t-1", title: "Java OOP mimarisini tamamla", priority: "low", status: "done" },
-    { id: "t-2", title: "C++ Smart Pointers testlerini yaz", priority: "medium", status: "done" },
-    { id: "t-3", title: "Kanban & Pomodoro uygulamasını GitHub'a yükle", priority: "high", status: "in-progress" },
-    { id: "t-4", title: "Yeni staj başvurularını gözden geçir", priority: "medium", status: "todo" }
+    { id: "t-1", title: "Bu kartı tutup “Devam Edenler” kolonuna sürükle", priority: "high", status: "todo" },
+    { id: "t-2", title: "Başlığı düzenlemek için çift tıkla", priority: "medium", status: "todo" },
+    { id: "t-3", title: "Hedef simgesiyle bu göreve odaklan, sonra yukarıdan Başlat'a bas", priority: "high", status: "in-progress" },
+    { id: "t-4", title: "Bitirdiğin görevler burada toplanır. Örnekleri silip kendi görevlerini ekle", priority: "low", status: "done" }
 ];
 
 function normalizeTask(t) {
@@ -161,7 +163,7 @@ const btnTheme = $("#btn-theme");
 function applyTheme() {
     document.documentElement.dataset.theme = settings.theme;
     $("use", btnTheme).setAttribute("href", settings.theme === "dark" ? "#i-sun" : "#i-moon");
-    $('meta[name="theme-color"]').setAttribute("content", settings.theme === "dark" ? "#111111" : "#f6f5f2");
+    $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", settings.theme === "dark" ? "#0f1012" : "#f6f5f2"));
 }
 
 function toggleTheme() {
@@ -253,6 +255,7 @@ const sessionDots = $("#session-dots");
 const btnToggle = $("#btn-toggle");
 const btnToggleText = $("#btn-toggle-text");
 const RING_LENGTH = 2 * Math.PI * 92;
+const BASE_TITLE = document.title;
 ringProgress.style.strokeDasharray = RING_LENGTH;
 
 function modeDuration(mode) {
@@ -291,6 +294,11 @@ function renderTimer() {
     const progress = timer.total > 0 ? 1 - remaining / timer.total : 0;
     ringProgress.style.strokeDashoffset = RING_LENGTH * (1 - progress);
 
+    // Zamanlayıcı hiç başlamamışsa asıl başlık kalsın (arama motorları da bunu görür)
+    if (!timer.running && remaining === timer.total) {
+        document.title = BASE_TITLE;
+        return;
+    }
     const active = getActiveTask();
     const prefix = timer.running ? "▶" : "❚❚";
     document.title = `${prefix} ${text} · ${MODES[timer.mode].short}${active ? " — " + active.title : ""} | EndFocus`;

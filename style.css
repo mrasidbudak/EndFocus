@@ -1271,6 +1271,75 @@ svg {
 }
 
 /* =========================================================
+   Tanıtım (SEO içeriği)
+   ========================================================= */
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1rem;
+}
+
+.about-intro {
+    max-width: 68ch;
+}
+
+.about-intro h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+}
+
+.about p,
+.about li {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+}
+
+.about-card h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin-bottom: 0.55rem;
+}
+
+.about-card ol,
+.about-card ul {
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.noscript {
+    padding: 1rem;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
    Footer
    ========================================================= */
 .footer {

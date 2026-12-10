@@ -55,6 +55,18 @@
 
 Canlı sürüm Vercel'de statik site olarak yayınlanır (derleme adımı yok). Güvenlik başlıkları [vercel.json](vercel.json) dosyasında tanımlıdır.
 
+### Geri bildirim formu (isteğe bağlı)
+Uygulama içindeki geri bildirim formu, mesajları [api/feedback.js](api/feedback.js) sunucu fonksiyonu üzerinden [Resend](https://resend.com) ile e-posta olarak iletir. Ek paket gerektirmez. Vercel → Settings → Environment Variables bölümünde şunları tanımla:
+
+| Değişken | Zorunlu | Açıklama |
+|---|---|---|
+| `RESEND_API_KEY` | Evet | Resend API anahtarı |
+| `FEEDBACK_TO` | Evet | Mesajların gideceği e-posta adresi |
+| `FEEDBACK_FROM` | Hayır | Gönderen adres. Varsayılan `EndFocus <onboarding@resend.dev>` (alan adı doğrulanmadan yalnızca Resend hesabının sahibine gönderebilir) |
+| `ALLOWED_ORIGINS` | Hayır | Varsayılan dışında izin verilecek kökenler, virgülle ayrılmış (ör. kendi alan adın) |
+
+Spam koruması: gizli tuzak alan, minimum doldurma süresi, köken kontrolü ve IP başına saatlik sınır.
+
 ## Lisans
 
 Copyright (C) 2026 [EnderSoft](https://endersoft.com.tr)

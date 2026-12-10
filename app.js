@@ -982,6 +982,102 @@ const openShortcuts = () => shortcutsDialog.showModal();
 $("#btn-shortcuts").addEventListener("click", openShortcuts);
 $("#footer-shortcuts").addEventListener("click", openShortcuts);
 
+// ---------- GERİ BİLDİRİM ----------
+const feedbackDialog = $("#feedback-dialog");
+const feedbackForm = $("#feedback-form");
+const fbMessage = $("#fb-message");
+const fbEmail = $("#fb-email");
+const fbCount = $("#fb-count");
+const fbError = $("#fb-error");
+const fbSubmit = $("#fb-submit");
+const fbCancel = $("#feedback-foot [data-close]");
+const FB_MIN_MS = 3000; // sunucudaki bot eşiğiyle aynı
+let fbOpenedAt = 0;
+
+const FB_ERRORS = {
+    invalid_message: "Mesaj 10 ile 2000 karakter arasında olmalı.",
+    invalid_email: "E-posta adresi geçerli görünmüyor.",
+    rate_limited: "Kısa sürede çok fazla mesaj gönderdin. Lütfen biraz sonra tekrar dene.",
+    forbidden_origin: "Geri bildirim yalnızca focus.endersoft.com.tr üzerinden gönderilebilir.",
+    default: "Mesaj şu an gönderilemedi. Biraz sonra tekrar dene ya da GitHub üzerinden bildir."
+};
+
+function setFeedbackView(done) {
+    $("#feedback-body").hidden = done;
+    $("#feedback-done").hidden = !done;
+    fbSubmit.hidden = done;
+    fbCancel.textContent = done ? "Kapat" : "Vazgeç";
+}
+
+function openFeedback() {
+    setFeedbackView(false);
+    fbError.textContent = "";
+    fbOpenedAt = Date.now();
+    feedbackDialog.showModal();
+    fbMessage.focus();
+}
+
+fbMessage.addEventListener("input", () => {
+    fbCount.textContent = `${fbMessage.value.length} / 2000`;
+    if (fbError.textContent && fbMessage.value.trim().length >= 10) fbError.textContent = "";
+});
+
+feedbackForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = fbMessage.value.trim();
+    const email = fbEmail.value.trim();
+
+    if (message.length < 10) {
+        fbError.textContent = "Lütfen en az 10 karakterlik bir mesaj yaz.";
+        fbMessage.focus();
+        return;
+    }
+    if (email && !fbEmail.checkValidity()) {
+        fbError.textContent = FB_ERRORS.invalid_email;
+        fbEmail.focus();
+        return;
+    }
+
+    fbError.textContent = "";
+    fbSubmit.disabled = true;
+    fbSubmit.textContent = "Gönderiliyor…";
+
+    try {
+        // Çok hızlı yazan bir insan bot sanılmasın: eşiğe kadar bekle
+        const wait = FB_MIN_MS - (Date.now() - fbOpenedAt);
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
+
+        const res = await fetch("/api/feedback", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                type: $('input[name="fb-type"]:checked', feedbackForm)?.value || "diger",
+                message,
+                email,
+                website: $("#fb-website").value,
+                elapsed: Date.now() - fbOpenedAt
+            })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+            feedbackForm.reset();
+            fbCount.textContent = "0 / 2000";
+            setFeedbackView(true);
+        } else {
+            fbError.textContent = FB_ERRORS[data.error] || FB_ERRORS.default;
+        }
+    } catch {
+        fbError.textContent = "Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.";
+    } finally {
+        fbSubmit.disabled = false;
+        fbSubmit.textContent = "Gönder";
+    }
+});
+
+$("#btn-feedback").addEventListener("click", openFeedback);
+$("#footer-feedback").addEventListener("click", openFeedback);
+
 // Ortak dialog davranışı: kapat düğmeleri ve dışarı tıklayınca kapanma
 $$("dialog").forEach(dialog => {
     $$("[data-close]", dialog).forEach(btn => btn.addEventListener("click", () => dialog.close()));

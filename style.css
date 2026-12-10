@@ -194,6 +194,21 @@ svg {
     letter-spacing: -0.01em;
 }
 
+.brand-by {
+    align-self: flex-end;
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.brand-by:hover {
+    color: var(--text-primary);
+}
+
 .nav-actions {
     display: flex;
     gap: 0.4rem;
@@ -1491,6 +1506,132 @@ svg {
     border-color: var(--accent);
 }
 
+.field textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 7.5em;
+    padding: 0.6rem 0.75rem;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    outline: none;
+}
+
+.field textarea:focus {
+    border-color: var(--accent);
+}
+
+.field em {
+    font-style: normal;
+    color: var(--text-muted);
+}
+
+.field-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.field-error {
+    color: var(--priority-high);
+    font-weight: 500;
+}
+
+.dialog-lead {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.type-picker {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.type-picker label {
+    flex: 1;
+}
+
+.type-picker input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.type-picker span {
+    display: block;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.type-picker span:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+}
+
+.type-picker input:checked + span {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.type-picker input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Bot tuzağı: ekranda ve ekran okuyucularda görünmez */
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.feedback-done {
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1.4rem 2rem;
+}
+
+.feedback-done h4 {
+    font-size: 1.1rem;
+}
+
+.feedback-done p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.done-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--priority-low) 16%, transparent);
+    color: var(--priority-low);
+}
+
+.done-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
 .field-inline {
     flex-direction: row;
     align-items: center;
@@ -1671,6 +1812,24 @@ kbd {
 
     .icon-btn-text span {
         display: none;
+    }
+
+    .brand h1 {
+        font-size: 1rem;
+    }
+
+    .brand-by {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 0.25rem;
+    }
+
+    .icon-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 0.45rem;
     }
 
     .icon-btn-text {

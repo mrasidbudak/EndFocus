@@ -94,6 +94,8 @@
         <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
         <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.2 3.6a.5.5 0 0 1-.8-.4V16h0a1.5 1.5 0 0 1-1-1.4v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     </svg>
 
@@ -103,8 +105,12 @@
             <div class="brand">
                 <span class="brand-mark"></span>
                 <h1>EndFocus</h1>
+                <a class="brand-by" href="https://endersoft.com.tr/?utm_source=endfocus&amp;utm_medium=referral&amp;utm_content=nav" target="_blank" rel="noopener">by EnderSoft</a>
             </div>
             <div class="nav-actions">
+                <button id="btn-feedback" class="icon-btn" title="Geri bildirim gönder" aria-label="Geri bildirim gönder">
+                    <svg><use href="#i-message"/></svg>
+                </button>
                 <a href="#kanban-section" class="icon-btn icon-btn-text" title="Görev Panosu">
                     <svg><use href="#i-board"/></svg><span>Görevler</span>
                 </a>
@@ -319,10 +325,12 @@
             <span>EndFocus, <a href="https://github.com/mrasidbudak/EndFocus/blob/main/LICENSE" target="_blank" rel="noopener license">AGPL-3.0</a> lisanslı açık kaynak bir projedir.</span>
         </div>
         <div class="footer-links">
+            <button class="link-btn" id="footer-feedback">Geri bildirim</button>
+            <a href="https://endersoft.com.tr/?utm_source=endfocus&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener">Diğer projelerimiz</a>
             <a href="https://github.com/mrasidbudak/EndFocus" target="_blank" rel="noopener">Kaynak kodu</a>
             <button class="link-btn" id="footer-shortcuts">Klavye kısayolları</button>
         </div>
-        <p class="footer-note">Verilerin yalnızca bu tarayıcıda saklanır. “EndFocus” ve “EnderSoft” adları ile logoları açık kaynak lisansının kapsamında değildir.</p>
+        <p class="footer-note">Görevlerin ve istatistiklerin yalnızca bu tarayıcıda saklanır.</p>
     </footer>
 
     <!-- AYARLAR -->
@@ -390,6 +398,53 @@
             <footer class="dialog-foot">
                 <button type="button" class="btn btn-ghost" data-close>Vazgeç</button>
                 <button type="submit" class="btn btn-accent" value="save">Kaydet</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- GERİ BİLDİRİM -->
+    <dialog id="feedback-dialog" class="dialog">
+        <form id="feedback-form" novalidate>
+            <header class="dialog-head">
+                <h3>Geri bildirim</h3>
+                <button type="button" class="icon-btn" data-close aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+            </header>
+
+            <div class="dialog-body" id="feedback-body">
+                <p class="dialog-lead">Bir öneri mi var, bir hata mı buldun? Her mesajı okuyoruz.</p>
+
+                <div class="type-picker" role="radiogroup" aria-label="Geri bildirim türü">
+                    <label><input type="radio" name="fb-type" value="oneri" checked><span>Öneri</span></label>
+                    <label><input type="radio" name="fb-type" value="hata"><span>Hata</span></label>
+                    <label><input type="radio" name="fb-type" value="diger"><span>Diğer</span></label>
+                </div>
+
+                <label class="field">
+                    <span>Mesajın</span>
+                    <textarea id="fb-message" rows="5" minlength="10" maxlength="2000" required placeholder="Ne düşünüyorsun? Bir hata bulduysan nasıl oluştuğunu da yazabilirsin."></textarea>
+                    <small class="field-meta"><span id="fb-error" class="field-error" role="alert"></span><span id="fb-count">0 / 2000</span></small>
+                </label>
+
+                <label class="field">
+                    <span>E-posta <em>(isteğe bağlı, yanıt almak istersen)</em></span>
+                    <input type="email" id="fb-email" maxlength="200" autocomplete="email" placeholder="ornek@eposta.com">
+                </label>
+
+                <!-- Botlar için tuzak alan: insanlar görmez -->
+                <label class="hp" aria-hidden="true">Web sitesi <input type="text" name="website" id="fb-website" tabindex="-1" autocomplete="off"></label>
+
+                <p class="hint">Mesajın ve (verirsen) e-posta adresin yalnızca geri bildirimine yanıt vermek için EnderSoft'a e-postayla iletilir; başka bir amaçla kullanılmaz.</p>
+            </div>
+
+            <div class="dialog-body feedback-done" id="feedback-done" hidden>
+                <span class="done-icon"><svg><use href="#i-check"/></svg></span>
+                <h4>Teşekkürler!</h4>
+                <p>Geri bildirimin bize ulaştı.</p>
+            </div>
+
+            <footer class="dialog-foot" id="feedback-foot">
+                <button type="button" class="btn btn-ghost" data-close>Vazgeç</button>
+                <button type="submit" class="btn btn-accent" id="fb-submit">Gönder</button>
             </footer>
         </form>
     </dialog>
